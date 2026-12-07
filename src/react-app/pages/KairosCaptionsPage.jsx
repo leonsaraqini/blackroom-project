@@ -6,7 +6,7 @@ import useFreemiusCheckout from '../hooks/useFreemiusCheckout.js'
 import useProductExpressScrollAnimations from '../hooks/useProductExpressScrollAnimations.js'
 
 export default function KairosCaptionsPage() {
-  useFreemiusCheckout({ sandboxMode: true, sandboxEndpoint: '/api/freemius/captions/sandbox' })
+  useFreemiusCheckout()
   useProductExpressScrollAnimations()
 
   useEffect(() => {

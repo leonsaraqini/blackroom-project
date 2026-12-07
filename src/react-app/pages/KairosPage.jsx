@@ -38,12 +38,17 @@ const products = [
   },
   {
     id: 'kairos-autoframe',
-    eyebrow: 'Adobe Premiere Pro, Final Cut, Davinci Resolve',
-    title: 'Kairos Auto Frame',
-    description: 'Edit once, deliver everywhere. Automatically remove silent pauses, separate camera shots, and let intelligent subject tracking frame your video perfectly for every aspect ratio.',
-    accent: '#6c63ff',
-    accent2: '#00c2ff',
-    image: '/img/blackroom/shop/Kairos_Autoframe.jpg',
+    eyebrow: 'Adobe Premiere Pro',
+    title: 'Kairos AutoFrame',
+    titleImage: '/img/blackroom/shop/autoframe-wordmark.png',
+    platform: 'premiere-pro',
+    description: 'Auto-cut and reframe inside Premiere Pro. Remove dead air, split every camera cut, and reframe for every social format with your subject kept in frame.',
+    accent: '#956aff',
+    accent2: '#956aff',
+    video: 'https://media.blackroomprod.com/kairos-autoframe/KairosAutoFrame-HeroSection.mp4',
+    poster: '/img/blackroom/shop/express-hero-poster-black.png',
+    href: '/kairos/product-autoframe',
+    label: 'Learn more',
   },
   {
     id: 'kairos-hand-drawn',
@@ -56,12 +61,17 @@ const products = [
   },
   {
     id: 'kairos-podcast-director',
-    eyebrow: 'Adobe Premiere Pro, Final Cut, Davinci Resolve',
+    eyebrow: 'Adobe Premiere Pro',
     title: 'Kairos Podcast Director',
-    description: 'The complete multi-cam podcast solution — effortlessly sync your raw video and audio, utilize intelligent volume tracking to separate voices from noise, and automatically edit the conversation by putting the active speaker front and center.',
-    accent: '#00c2ff',
-    accent2: '#6c63ff',
-    image: '/img/blackroom/shop/Kairos_PodcastDirector.jpg',
+    titleImage: '/img/blackroom/shop/podcast-director-wordmark.png',
+    platform: 'premiere-pro',
+    description: "Active-speaker auto-cut for two-camera podcasts. It listens to every mic, cuts to whoever's talking, goes wide when you both talk, and makes the 9:16 version in one click.",
+    accent: '#d60f61',
+    accent2: '#d60f61',
+    video: 'https://media.blackroomprod.com/kairos-podcast-director/KairosPodcastDirector-HeroSection.mp4',
+    poster: '/img/blackroom/shop/express-hero-poster-black.png',
+    href: '/kairos/product-podcast-director',
+    label: 'Learn more',
   },
   {
     id: 'kairos-film-emulation',
@@ -90,7 +100,7 @@ export default function KairosPage() {
           <div className="mil-dark-bg brm">
             <div className="mi-invert-fix brm-fix">
               <KairosHero />
-              {products.map((product) => <KairosShowcase key={product.id} {...product} />)}
+              {products.filter((product) => product.href).map((product) => <KairosShowcase key={product.id} {...product} />)}
               <KairosValues />
             </div>
           </div>

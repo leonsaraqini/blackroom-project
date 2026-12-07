@@ -33,7 +33,7 @@ async function getSandboxOptions(endpoint) {
   return response.json()
 }
 
-export default function useFreemiusCheckout({ sandboxMode = false, sandboxEndpoint = SANDBOX_ENDPOINT } = {}) {
+export default function useFreemiusCheckout({ sandboxMode = false, sandboxEndpoint = SANDBOX_ENDPOINT, configurationEndpoint } = {}) {
   useEffect(() => {
     const handleCheckoutClick = async (event) => {
       const trigger = event.target.closest('[data-freemius-checkout]')
@@ -42,7 +42,10 @@ export default function useFreemiusCheckout({ sandboxMode = false, sandboxEndpoi
       event.preventDefault()
 
       try {
-        const { freemiusProductId, freemiusPlanId, freemiusPublicKey } = trigger.dataset
+        const configuration = configurationEndpoint ? await getSandboxOptions(configurationEndpoint) : null
+        const freemiusProductId = configuration?.product_id || trigger.dataset.freemiusProductId
+        const freemiusPlanId = configuration?.plan_id || trigger.dataset.freemiusPlanId
+        const freemiusPublicKey = configuration?.public_key || trigger.dataset.freemiusPublicKey
         if (!freemiusProductId || !freemiusPlanId || !freemiusPublicKey) {
           throw new Error('Invalid Freemius product or plan configuration.')
         }
@@ -58,6 +61,7 @@ export default function useFreemiusCheckout({ sandboxMode = false, sandboxEndpoi
           product_id: freemiusProductId,
           plan_id: freemiusPlanId,
           public_key: freemiusPublicKey,
+          ...(trigger.dataset.freemiusImage ? { image: new URL(trigger.dataset.freemiusImage, window.location.origin).href } : {}),
         })
 
         const isFreeTrial = trigger.dataset.freemiusTrial === 'free'
@@ -81,7 +85,9 @@ export default function useFreemiusCheckout({ sandboxMode = false, sandboxEndpoi
         // Freemius determines the duration and payment requirement from the selected plan.
         // `free` explicitly requests its no-payment-method trial checkout.
         if (isFreeTrial) checkoutOptions.trial = 'free'
-        if (sandboxMode) checkoutOptions.sandbox = await getSandboxOptions(sandboxEndpoint)
+        if (sandboxMode) {
+          checkoutOptions.sandbox = configuration?.sandbox || await getSandboxOptions(sandboxEndpoint)
+        }
         await handler.open(checkoutOptions)
       } catch (error) {
         console.error(error)
@@ -96,5 +102,5 @@ export default function useFreemiusCheckout({ sandboxMode = false, sandboxEndpoi
 
     document.addEventListener('click', handleCheckoutClick)
     return () => document.removeEventListener('click', handleCheckoutClick)
-  }, [sandboxMode, sandboxEndpoint])
+  }, [sandboxMode, sandboxEndpoint, configurationEndpoint])
 }

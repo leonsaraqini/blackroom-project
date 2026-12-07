@@ -3,7 +3,9 @@ import './page-transitions.css'
 import ContactPage from './pages/ContactPage.jsx'
 import DuravoPage from './pages/DuravoPage.jsx'
 import HomePage from './pages/HomePage.jsx'
+import KairosPodcastDirectorPage from './pages/KairosPodcastDirectorPage.jsx'
 import KairosPage from './pages/KairosPage.jsx'
+import KairosAutoFramePage from './pages/KairosAutoFramePage.jsx'
 import KairosCaptionsPage from './pages/KairosCaptionsPage.jsx'
 import OrderSuccessPage from './pages/OrderSuccessPage.jsx'
 import PekonPage from './pages/PekonPage.jsx'
@@ -35,8 +37,12 @@ const routes = {
   '/positano': PositanoPage,
   '/wiegeparadies': WiegeparadiesPage,
   '/kairos': KairosPage,
+  '/kairos/product-podcast-director': KairosPodcastDirectorPage,
+  '/kairos/podcast-director': KairosPodcastDirectorPage,
   '/kairos/product-captions': KairosCaptionsPage,
   '/kairos/captions': KairosCaptionsPage,
+  '/kairos/product-autoframe': KairosAutoFramePage,
+  '/kairos/autoframe': KairosAutoFramePage,
   '/product-express': ProductExpressAnimatedPage,
   '/kairos/product-express': ProductExpressAnimatedPage,
   '/kairos/product-express-animated': ProductExpressAnimatedPage,

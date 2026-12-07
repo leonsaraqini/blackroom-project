@@ -1,16 +1,22 @@
 import FloatingLines from '../FloatingLines.jsx'
+import GradientText from '../GradientText.jsx'
+
+const heroColors = ['#EA580C', '#F59E0B', '#FDE68A']
 
 export default function KairosHero() {
   return (
-    <section className="brm-hero">
+    <section className="brm-hero" style={{ '--acc': heroColors[1], '--acc2': heroColors[2] }}>
       <div className="brm-hero-bg" aria-hidden="true">
         <FloatingLines
-          linesGradient={['#7c3aed', '#000000', '#f97316']}
+          linesGradient={heroColors}
+          brightness={1.6}
           enabledWaves={['top', 'middle', 'bottom']}
           lineCount={8}
           lineDistance={27.5}
           animationSpeed={2.2}
           interactive={false}
+          parallax={false}
+          clickSwirl={false}
           bendRadius={16.5}
           bendStrength={5}
         />
@@ -18,7 +24,7 @@ export default function KairosHero() {
       <div className="brm-hero-vignette" aria-hidden="true" />
       <div className="brm-hero-inner">
         {/* <span className="brm-eyebrow">Blackroom Tools</span> */}
-        <h1>Create <span className="brm-hl">without limits</span></h1>
+        <h1><span className="brm-kreate" aria-label="Keep"><span className="brm-kreate-mark" aria-hidden="true"><img src="/img/blackroom/shop/kairos-mark-transparent.png" alt="" /></span><span aria-hidden="true">eep</span></span> <GradientText variant="conic" colors={heroColors}>breaking limits</GradientText></h1>
         <p>Pro creative tools built by our team to speed up your workflow — starting with Kairos Express for After Effects.</p>
         <div className="brm-hero-actions">
           <a href="/kairos/product-express" className="brm-btn brm-btn-primary">

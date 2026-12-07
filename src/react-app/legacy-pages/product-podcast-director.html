@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html lang="zxx">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="ie=edge" http-equiv="X-UA-Compatible"/>
+<link href="css/plugins/bootstrap-grid.css" rel="stylesheet"/>
+<link href="css/plugins/font-awesome.min.css" rel="stylesheet"/>
+<link href="css/plugins/swiper.min.css" rel="stylesheet"/>
+<link href="css/plugins/fancybox.min.css" rel="stylesheet"/>
+<link href="css/style.css" rel="stylesheet"/>
+<link href="css/shop.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+<link href="/img/blackroom/shop/podcast-director-wordmark.png" rel="icon" type="image/png">
+<title>Kairos Podcast Director — Animated</title>
+<style>
+        .brm-express-animated .brm-pricing-grid.brm-podcast-single-plan { grid-template-columns:minmax(0,1fr); max-width:460px; margin:0 auto; }
+        .brm-express-animated .brm-phero-actions { display:flex; }
+        .brm-express-animated .brm-pricing-grid.brm-three { display:grid; }
+        .brm-express-animated .brm-phero-logo { filter:drop-shadow(0 10px 34px rgba(214,15,97,.45)); }
+        .brm-express-animated { overflow:clip; }
+        .brm-express-animated .brm-back-link,
+        .brm-express-animated .brm-phero-logo,
+        .brm-express-animated .brm-phero-badge,
+        .brm-express-animated .brm-phero h1,
+        .brm-express-animated .brm-phero-tag,
+        .brm-express-animated .brm-phero-actions > * { opacity:0; visibility:hidden; }
+        .brm-express-animated .brm-back-link { transform:translateX(-18px); }
+        .brm-express-animated .brm-phero-logo { transform:translateY(28px) scale(.92); }
+        .brm-express-animated .brm-phero-badge { transform:translateY(18px); }
+        .brm-express-animated .brm-phero h1 { transform:translateY(42px); }
+        .brm-express-animated .brm-phero-tag,
+        .brm-express-animated .brm-phero-actions > * { transform:translateY(24px); }
+        .brm-express-animated .brm-phero-media,
+        .brm-express-animated .brm-reel,
+        .brm-express-animated .brm-feature-img,
+        .brm-express-animated .brm-feature-text,
+        .brm-express-animated .brm-hl-card,
+        .brm-express-animated .brm-price-card { will-change:transform, opacity; }
+        .brm-express-animated .brm-feature-img { overflow:hidden; }
+        .brm-express-animated .brm-feature-img video { transition:transform .65s cubic-bezier(.2,.8,.2,1); }
+        .brm-express-animated .brm-feature-img:hover video { transform:scale(1.025); }
+        .brm-express-animated .brm-hl-card,
+        .brm-express-animated .brm-price-card { transition:border-color .3s ease, box-shadow .3s ease; }
+        .brm-express-animated .brm-hl-card:hover,
+        .brm-express-animated .brm-price-card:hover { border-color:rgba(214,15,97,.48); box-shadow:0 18px 55px rgba(0,0,0,.28); }
+        .brm-express-animated .brm-pricing-grid.brm-three .brm-price-card {
+            --pricing-pointer-x:50%;
+            --pricing-pointer-y:50%;
+            --pricing-spot-opacity:0;
+            isolation:isolate;
+        }
+        .brm-express-animated .brm-pricing-grid.brm-three .brm-price-card > * { position:relative; z-index:2; }
+        .brm-express-animated .brm-pricing-grid.brm-three .brm-price-card::after {
+            content:"";
+            position:absolute;
+            inset:0;
+            z-index:1;
+            padding:1.5px;
+            border-radius:inherit;
+            pointer-events:none;
+            opacity:var(--pricing-spot-opacity);
+            background:radial-gradient(190px circle at var(--pricing-pointer-x) var(--pricing-pointer-y), rgba(214,15,97,1), rgba(214,15,97,.55) 35%, transparent 72%);
+            -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+            -webkit-mask-composite:xor;
+            mask-composite:exclude;
+            transition:opacity .22s ease;
+        }
+        .brm-express-animated .brm-pricing-grid.brm-three .brm-accent::before {
+            content:"";
+            position:absolute;
+            inset:0;
+            z-index:0;
+            pointer-events:none;
+            opacity:calc(var(--pricing-spot-opacity) * .95);
+            background:radial-gradient(360px circle at var(--pricing-pointer-x) var(--pricing-pointer-y), rgba(214,15,97,.42), rgba(214,15,97,.13) 42%, transparent 72%);
+            transition:opacity .22s ease;
+        }
+        .brm-express-animated .brm-pricing-grid.brm-three .brm-accent { box-shadow:0 0 70px -30px var(--acc), 0 24px 80px -48px rgba(214,15,97,calc(var(--pricing-spot-opacity) * .9)); }
+        .brm-express-animated .brm-faq-item p { overflow:hidden; }
+        .brm-express-animated .brm-faq-item summary i { transition:transform .42s cubic-bezier(.2,.8,.2,1), color .3s ease; }
+        .brm-express-animated .brm-faq-item[open] summary i { transform:rotate(45deg) scale(1.08); }
+        @media (prefers-reduced-motion:reduce) {
+            .brm-express-animated *, .brm-express-animated *::before, .brm-express-animated *::after { scroll-behavior:auto !important; transition-duration:.01ms !important; }
+        }
+    </style>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KQNQCVRN');</script>
+<!-- End Google Tag Manager -->
+</link></head>
+<body><!-- Google Tag Manager (noscript) -->
+<noscript><iframe height="0" src="https://www.googletagmanager.com/ns.html?id=GTM-KQNQCVRN" style="display:none;visibility:hidden" width="0"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="mil-wrapper" id="top">
+<div class="mil-ball">
+<span class="mil-icon-1">
+<svg viewbox="0 0 128 128">
+<path d="M106.1,41.9c-1.2-1.2-3.1-1.2-4.2,0c-1.2,1.2-1.2,3.1,0,4.2L116.8,61H11.2l14.9-14.9c1.2-1.2,1.2-3.1,0-4.2	c-1.2-1.2-3.1-1.2-4.2,0l-20,20c-1.2,1.2-1.2,3.1,0,4.2l20,20c0.6,0.6,1.4,0.9,2.1,0.9s1.5-0.3,2.1-0.9c1.2-1.2,1.2-3.1,0-4.2	L11.2,67h105.5l-14.9,14.9c-1.2,1.2-1.2,3.1,0,4.2c0.6,0.6,1.4,0.9,2.1,0.9s1.5-0.3,2.1-0.9l20-20c1.2-1.2,1.2-3.1,0-4.2L106.1,41.9	z"></path>
+</svg>
+</span>
+<div class="mil-more-text">More</div>
+<div class="mil-choose-text">Сhoose</div>
+</div>
+<div class="mil-preloader">
+<div class="mil-preloader-animation">
+<div class="mil-pos-abs mil-animation-1">
+<p class="mil-h3 mil-muted mil-thin">Shaping</p>
+<p class="mil-h3 mil-muted">Tomorrow,</p>
+<p class="mil-h3 mil-muted mil-thin">Together</p>
+</div>
+<div class="mil-pos-abs mil-animation-2">
+<div class="mil-reveal-frame">
+<p class="mil-reveal-box"></p>
+<p class="mil-h3 mil-muted mil-thin">Blackroom Production</p>
+</div>
+</div>
+</div>
+</div>
+<div class="mil-progress-track">
+<div class="mil-progress"></div>
+</div>
+<!-- menu -->
+<div class="mil-menu-frame">
+<div class="mil-frame-top">
+<a class="mil-logo" href="index.html">Blackroom</a>
+<div class="mil-menu-btn"><span></span></div>
+</div>
+<div class="container">
+<div class="mil-menu-content">
+<div class="row text-center">
+<div class="col-xl-12">
+<nav class="mil-main-menu" id="swupMenu">
+<ul>
+<li class="mil-has-children"><a href="index.html">Home</a></li>
+<li class="mil-has-children"><a href="portfolio.html">Portfolio</a></li>
+<li class="mil-has-children"><a href="services.html">Services</a></li>
+<li class="mil-has-children"><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="mil-curtain"></div>
+<!-- frame -->
+<div class="mil-frame">
+<div class="mil-frame-top">
+<a class="mil-logo" href="index.html"><img alt="backroom logo" src="/img/blackroom/nav-img.png"/></a>
+<div class="mil-menu-btn"><span></span></div>
+</div>
+<div class="mil-frame-bottom">
+<div class="mil-current-page"></div>
+<div class="mil-back-to-top">
+<a class="mil-link mil-dark mil-arrow-place" href="#top"><span>Back to top</span></a>
+</div>
+</div>
+</div>
+<!-- content -->
+<div class="mil-content">
+<div class="mil-main-transition" id="swupMain">
+<div class="mil-dark-bg brm brm-express-animated" style="--acc:#d60f61;--acc2:#d60f61">
+<div class="mi-invert-fix brm-fix">
+<!-- product hero -->
+<section class="brm-phero">
+<video autoplay="" class="brm-phero-media" loop="" muted="" playsinline="" poster="/img/blackroom/shop/express-hero-poster-black.png">
+<source src="https://media.blackroomprod.com/kairos-podcast-director/KairosPodcastDirector-HeroSection.mp4" type="video/mp4"/>
+</video>
+<a class="brm-back-link" href="/kairos"><i class="fa-solid fa-arrow-left"></i> Back to Kairos</a>
+<div class="brm-phero-inner">
+<div class="brm-container">
+<img alt="Kairos Podcast Director" class="brm-phero-logo" src="/img/blackroom/shop/podcast-director-wordmark.png"/>
+<span class="brm-phero-badge"><svg aria-hidden="true" class="brm-ae-icon" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path clip-rule="evenodd" d="M5 1a4 4 0 0 0-4 4v14a4 4 0 0 0 4 4h14a4 4 0 0 0 4-4V5a4 4 0 0 0-4-4zm2 5.5H6v10h2v-3h1.5a3.5 3.5 0 1 0 0-7zm2.5 5H8v-3h1.5a1.5 1.5 0 0 1 0 3m5-2.5v7.5h2v-4.25a2.35 2.35 0 0 1 .768-.824c.377-.242.921-.426 1.732-.426V9c-.976 0-1.807.196-2.5.56V9z" fill="currentColor" fill-rule="evenodd"></path></svg> Adobe Premiere Pro</span>
+<h1>Kairos Podcast Director</h1>
+<p class="brm-phero-tag">Active-speaker auto-cut for two-camera podcasts. It listens to every mic, cuts to whoever's talking, goes wide when you both talk, and makes the 9:16 version in one click.</p>
+<div class="brm-phero-actions">
+<a class="brm-btn brm-btn-primary" href="#pricing">See pricing <i class="fa-solid fa-arrow-right"></i></a>
+<span class="brm-phero-price">Starting from <b>$2.49</b> / month</span>
+</div>
+</div>
+</div>
+</section>
+<section class="brm-intro"><div class="brm-container"><h2>Stop cutting cameras by hand.</h2><p>Kairos Podcast Director is a panel that lives inside Premiere Pro. Put Speaker A on V1, Speaker B on V2 and, if you have one, a wide shot on V3. Press Direct the cut: it listens to both microphones, works out who's speaking at every moment and switches the program to that camera. Your audio isn't touched and nothing is deleted.</p><div class="brm-reel"><video autoplay="" loop="" muted="" playsinline="" poster="/img/blackroom/shop/express-hero-poster-black.png" preload="metadata"><source src="https://media.blackroomprod.com/kairos-podcast-director/KairosPodcastDirector_Hero.mp4" type="video/mp4"/></video></div></div></section>
+<section class="brm-features"><div class="brm-container"><div class="brm-feature-row"><div class="brm-feature-text"><h3>Cut to whoever's talking</h3><p>One click directs the whole episode, or just the In/Out range you set. Kairos razors the camera tracks at every change of speaker and switches off the pieces where that person isn't talking, so the program always shows the active speaker. A progress card shows each step while it works.</p><ul class="brm-feature-list"><li><i class="fa-solid fa-check"></i> Whole episode or an In/Out range</li><li><i class="fa-solid fa-check"></i> Nothing deleted: clips are razored and disabled</li><li><i class="fa-solid fa-check"></i> Both mics stay audible</li></ul></div><div class="brm-feature-img brm-shot"><video autoplay="" loop="" muted="" playsinline="" poster="/img/blackroom/shop/express-hero-poster-black.png" preload="metadata"><source src="https://media.blackroomprod.com/kairos-podcast-director/KairosPodcastDirector_Direct.mp4" type="video/mp4"/></video></div></div>
+<div class="brm-feature-row brm-reverse"><div class="brm-feature-text"><h3>Made for real conversations</h3><p>When both people talk at once, it cuts to your wide two-shot on V3 (or holds the current shot if you don't have one). It ignores one speaker's voice leaking into the other's mic, skips quick "mm-hm"s, and holds each shot long enough to stop flip-flopping. Tune Noise gate, Minimum hold, Mic bleed reject and Adaptive gate, each with a hover explainer.</p><ul class="brm-feature-list"><li><i class="fa-solid fa-check"></i> Wide shot on cross-talk</li><li><i class="fa-solid fa-check"></i> Mic bleed reject</li><li><i class="fa-solid fa-check"></i> Calm, natural cutting you can tune</li></ul></div><div class="brm-feature-img brm-shot"><video autoplay="" loop="" muted="" playsinline="" poster="/img/blackroom/shop/express-hero-poster-black.png" preload="metadata"><source src="https://media.blackroomprod.com/kairos-podcast-director/KairosPodcastDirector_CrossTalk.mp4" type="video/mp4"/></video></div></div>
+<div class="brm-feature-row"><div class="brm-feature-text"><h3>Cameras out of sync? One click.</h3><p>Dropped your angles in without lining them up? Sync clips first listens to every track, finds the offset between them by their sound and slides them onto one timebase, using V1 as the anchor. Tracks it can't match confidently are left where they are. Already aligned? Skip it.</p><ul class="brm-feature-list"><li><i class="fa-solid fa-check"></i> Syncs by audio, no timecode needed</li><li><i class="fa-solid fa-check"></i> V1 stays put as the reference</li><li><i class="fa-solid fa-check"></i> Uncertain tracks are never moved</li></ul></div><div class="brm-feature-img brm-shot"><video autoplay="" loop="" muted="" playsinline="" poster="/img/blackroom/shop/express-hero-poster-black.png" preload="metadata"><source src="https://media.blackroomprod.com/kairos-podcast-director/KairosPodcastDirector_Sync.mp4" type="video/mp4"/></video></div></div>
+<div class="brm-feature-row brm-reverse"><div class="brm-feature-text"><h3>9:16 in one click</h3><p>Turn the episode into a vertical for Shorts, Reels and TikTok. Pick a layout and press Reframe 9:16: Kairos builds a new 1080×1920 sequence from a copy of your edit, so the 16:9 cut stays exactly as it is.</p><ul class="brm-feature-list"><li><i class="fa-solid fa-check"></i> Split screen: A top / B bottom, or swapped</li><li><i class="fa-solid fa-check"></i> Directed cut in one half, the other free for b-roll</li><li><i class="fa-solid fa-check"></i> New sequence, your 16:9 edit untouched</li></ul></div><div class="brm-feature-img brm-shot"><video autoplay="" loop="" muted="" playsinline="" poster="/img/blackroom/shop/express-hero-poster-black.png" preload="metadata"><source src="https://media.blackroomprod.com/kairos-podcast-director/KairosPodcastDirector_Reframe.mp4" type="video/mp4"/></video></div></div></div></section>
+<section class="brm-highlights"><div class="brm-container"><div class="brm-section-head"><h2>Your podcast, directed in seconds.</h2><p>Kairos reads the audio straight from your source files and makes its decisions on your own computer. Every cut is a normal Premiere edit you can undo or adjust by hand.</p></div><div class="brm-highlights-grid"><div class="brm-hl-card"><i aria-hidden="true" class="fa-solid fa-desktop"></i><h4>100% local</h4><p>Your audio never leaves your computer.</p></div><div class="brm-hl-card"><i aria-hidden="true" class="fa-solid fa-scissors"></i><h4>Non-destructive</h4><p>Nothing deleted, audio untouched.</p></div><div class="brm-hl-card"><i aria-hidden="true" class="fa-solid fa-users"></i><h4>Wide on cross-talk</h4><p>Optional V3 two-shot when you both talk.</p></div><div class="brm-hl-card"><i aria-hidden="true" class="fa-solid fa-box-open"></i><h4>No extra installs</h4><p>No Python, no ffmpeg, no downloads.</p></div></div></div></section>
+<section class="brm-highlights"><div class="brm-container"><div class="brm-section-head"><h2>What you’ll need</h2></div><div class="brm-highlights-grid brm-requirements-grid"><div class="brm-hl-card"><i aria-hidden="true" class="fa-solid fa-film"></i><h4>Premiere Pro</h4><p>2021 (v15) or newer, on Windows 10/11.</p></div><div class="brm-hl-card"><i aria-hidden="true" class="fa-solid fa-box-open"></i><h4>Two cameras, two mics</h4><p>Speaker A on V1 + A1, Speaker B on V2 + A2. A wide shot on V3 is optional.</p></div></div></div></section>
+<section class="brm-pricing"><div class="brm-container"><div id="pricing"><div class="brm-section-head"><h2>Choose your plan</h2><p>Every plan includes Direct the cut, Sync clips first and Reframe 9:16.</p></div></div><div class="brm-pricing-grid brm-three brm-podcast-single-plan"><div class="brm-price-card brm-accent"><span class="brm-eyebrow">Kairos Podcast Director</span><div class="brm-amt">$2.99 <small>/month</small></div><p>Automatic podcast editing for Premiere Pro.</p><ul class="brm-price-list"><li><i class="fa-solid fa-check"></i> Direct the cut — switch cameras to the active speaker while keeping both mics audible</li><li><i class="fa-solid fa-check"></i> Cross-talk handling — use the wide shot with adjustable mic bleed rejection and shot holds</li><li><i class="fa-solid fa-check"></i> Sync clips first — align camera angles by audio with V1 as the reference</li><li><i class="fa-solid fa-check"></i> Reframe 9:16 — build a vertical sequence while keeping your original edit untouched</li></ul><p class="brm-trial-note">Checkout coming soon.</p></div></div></div></section>
+<section class="brm-faq"><div class="brm-container"><div class="brm-section-head"><h2>Good to know</h2></div><div class="brm-faq-list"><details class="brm-faq-item"><summary>Which app is Kairos Podcast Director for? <i class="fa-solid fa-plus"></i></summary><p>It's a panel for Adobe Premiere Pro 2021 (v15) or newer on Windows. After installing, open it from Window ▸ Extensions ▸ Kairos Podcast Director.</p></details><details class="brm-faq-item"><summary>How do I set up my timeline? <i class="fa-solid fa-plus"></i></summary><p>Speaker A's camera on V1 with their mic on A1, Speaker B's camera on V2 with their mic on A2, and optionally a wide two-shot of both on V3. Set a sequence In/Out to direct only part of the episode.</p></details><details class="brm-faq-item"><summary>Does it change my audio or delete anything? <i class="fa-solid fa-plus"></i></summary><p>No. Both mics stay audible the whole time, V1 is never cut, and the clips above it are razored and disabled rather than deleted. Every step is a normal Premiere undo, but Premiere undoes them one by one, so save your project first.</p></details><details class="brm-faq-item"><summary>How many people does it support? <i class="fa-solid fa-plus"></i></summary><p>This version is built for two-person shows: two cameras, two mics, plus an optional wide shot.</p></details><details class="brm-faq-item"><summary>Is my audio uploaded? <i class="fa-solid fa-plus"></i></summary><p>No. The analysis runs entirely on your computer.</p></details><details class="brm-faq-item"><summary>How does billing work? <i class="fa-solid fa-plus"></i></summary><p>Kairos Podcast Director is $2.99 per month. Checkout details will be available soon.</p></details><details class="brm-faq-item"><summary>How is it delivered and installed? <i class="fa-solid fa-plus"></i></summary><p>You get a one-click Windows installer. Run it, restart Premiere, and the panel is ready. No administrator rights and nothing else to install.</p></details></div></div></section>
+</div>
+</div>
+<!-- footer -->
+<footer class="mil-dark-bg">
+<div class="mi-invert-fix">
+<div class="container" style="padding:64px 0;">
+<div class="brm-footer-layout">
+<div class="brm-footer-info">
+<p class="brm-footer-note"><i class="fa-solid fa-shield-halved"></i> PCI-compliant checkout with SSL encryption. Available payment methods may vary by region.</p>
+<p class="brm-footer-contact">For any help, write to us at <a href="mailto:contact@blackroomprod.com">contact@blackroomprod.com</a></p>
+</div>
+<div class="brm-footer-payments">
+<img alt="Secure payments powered by Freemius. Visa, Mastercard, American Express, iDEAL, and PayPal accepted." class="brm-security-badge" src="/img/blackroom/shop/security-badge-dark-black-bkg.svg"/>
+</div>
+</div>
+</div>
+</div>
+</footer>
+<div class="mil-hidden-elements">
+<svg class="mil-arrow" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M 14 5.3417969 C 13.744125 5.3417969 13.487969 5.4412187 13.292969 5.6367188 L 13.207031 5.7226562 C 12.816031 6.1136563 12.816031 6.7467188 13.207031 7.1367188 L 17.070312 11 L 4 11 C 3.448 11 3 11.448 3 12 C 3 12.552 3.448 13 4 13 L 17.070312 13 L 13.207031 16.863281 C 12.816031 17.254281 12.816031 17.887344 13.207031 18.277344 L 13.292969 18.363281 C 13.683969 18.754281 14.317031 18.754281 14.707031 18.363281 L 20.363281 12.707031 C 20.754281 12.316031 20.754281 11.682969 20.363281 11.292969 L 14.707031 5.6367188 C 14.511531 5.4412187 14.255875 5.3417969 14 5.3417969 z"></path>
+</svg>
+</div>
+</div>
+</div>
+</div>
+<script src="js/plugins/jquery.min.js"></script>
+<script src="js/plugins/swup.min.js"></script>
+<script src="js/plugins/swiper.min.js"></script>
+<script src="js/plugins/fancybox.min.js"></script>
+<script src="js/plugins/gsap.min.js"></script>
+<script src="js/plugins/smooth-scroll.js"></script>
+<script src="js/plugins/ScrollTrigger.min.js"></script>
+<script src="js/plugins/ScrollTo.min.js"></script>
+<script src="js/main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+(() => {
+  if (!window._emailjsInited && typeof emailjs !== "undefined") {
+    emailjs.init({ publicKey: "UyDn_9uga43SkKTFK" });
+    window._emailjsInited = true;
+  }
+  const SERVICE_ID            = "service_dbj7rap";
+  const SUBSCRIBE_TEMPLATE_ID = "template_saa1vp5";
+  const ensureLive = (id) => {
+    const el = document.getElementById(id);
+    if (el && !el.getAttribute("aria-live")) el.setAttribute("aria-live", "polite");
+    return el;
+  };
+  const disableBtn = (btn, label = "Sending…") => {
+    if (!btn) return () => {};
+    const prev = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = `<span>${label}</span>`;
+    return () => { btn.disabled = false; btn.innerHTML = prev; };
+  };
+  const sendEmail = (tpl, data) => {
+    if (typeof emailjs === "undefined") return Promise.reject(new Error("EmailJS not loaded"));
+    return emailjs.send(SERVICE_ID, tpl, data);
+  };
+  document.addEventListener("submit", async (e) => {
+    const form = e.target;
+    if (!(form instanceof HTMLFormElement)) return;
+    if (!form.checkValidity()) { e.preventDefault(); form.reportValidity(); return; }
+    const hp = form.querySelector('input[name="_gotcha"]');
+    if (hp && hp.value) { e.preventDefault(); return; }
+    if (form.matches("#subscribeForm")) {
+      e.preventDefault();
+      const email = form.querySelector("#subscribeEmail")?.value.trim();
+      const resp  = ensureLive("subscribeResponse");
+      const btn   = form.querySelector('button[type="submit"]');
+      const restore = disableBtn(btn);
+      resp && (resp.textContent = "");
+      try {
+        await sendEmail(SUBSCRIBE_TEMPLATE_ID, { email, reply_to: email, source_url: location.href });
+        resp && (resp.textContent = "✅ Email sent! We will contact you as soon as possible.");
+        form.reset();
+      } catch (err) {
+        console.error(err);
+        resp && (resp.innerHTML = "❌ Couldn't subscribe right now. Please try again later or email us at <a href='mailto:contact@blackroomprod.com'>contact@blackroomprod.com</a>.");
+      } finally { restore(); }
+      return;
+    }
+  }, true);
+})();
+</script>
+</body>
+</html>

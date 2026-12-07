@@ -5,3 +5,9 @@ FREEMIUS_SECRET_KEY="sk_your_product_secret_key"
 
 # Freemius calls this the "API Bearer Authorization Token".
 FREEMIUS_API_KEY="your_api_bearer_authorization_token"
+
+FREEMIUS_CAPTIONS_API_KEY=""
+FREEMIUS_CAPTIONS_SECRET_KEY=""
+
+FREEMIUS_AUTOFRAME_API_KEY=""
+FREEMIUS_AUTOFRAME_SECRET_KEY=""

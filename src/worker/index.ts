@@ -8,6 +8,8 @@ type Bindings = Env & MetaBindings & {
 	FREEMIUS_API_KEY: string;
 	FREEMIUS_SECRET_KEY: string;
 	FREEMIUS_PUBLIC_KEY: string;
+	FREEMIUS_AUTOFRAME_API_KEY: string;
+	FREEMIUS_AUTOFRAME_SECRET_KEY: string;
 	FREEMIUS_CAPTIONS_API_KEY: string;
 	FREEMIUS_CAPTIONS_SECRET_KEY: string;
 };
@@ -55,6 +57,31 @@ app.get("/kairos-express/latest-version", (c) =>
 		noCacheHeaders,
 	),
 );
+
+app.get("/api/freemius/autoframe/sandbox", async (c) => {
+ const required = ["FREEMIUS_AUTOFRAME_API_KEY", "FREEMIUS_AUTOFRAME_SECRET_KEY"] as const;
+ if (required.some((key) => !c.env[key])) {
+  return c.json({ error: "Kairos AutoFrame sandbox credentials are not configured" }, 503);
+ }
+ try {
+  const freemius = new Freemius({
+   productId: "45763",
+   publicKey: "pk_734462f8b74999f6db9a198f68e1c",
+   apiKey: c.env.FREEMIUS_AUTOFRAME_API_KEY,
+   secretKey: c.env.FREEMIUS_AUTOFRAME_SECRET_KEY,
+  });
+  const sandbox = await freemius.checkout.getSandboxParams();
+  return c.json({
+   product_id: "45763",
+   plan_id: "80590",
+   public_key: "pk_734462f8b74999f6db9a198f68e1c",
+   sandbox,
+  }, 200, { "Cache-Control": "no-store" });
+ } catch (error) {
+  console.error("AutoFrame sandbox failure:", error instanceof Error ? error.message : "Unknown failure");
+  return c.json({ error: "Unable to create Kairos AutoFrame sandbox options" }, 502);
+ }
+});
 
 app.get("/api/freemius/captions/sandbox", async (c) => {
 	if (!c.env.FREEMIUS_CAPTIONS_API_KEY || !c.env.FREEMIUS_CAPTIONS_SECRET_KEY) {
