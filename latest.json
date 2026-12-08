@@ -1,15 +1,16 @@
 {
-  "product": "kairos-captions",
+  "product": "kairos-podcast-director",
   "latestVersion": "1.0.0",
   "platforms": {
     "windows": {
-      "downloadUrl": "https://downloads.blackroomprod.com/kairos-captions/1.0.0/KairosCaptions-Windows.exe",
-      "fileName": "KairosCaptions-Windows.exe"
+      "downloadUrl": "https://downloads.blackroomprod.com/kairos-podcast-director/1.0.0/KairosPodcastDirector-Windows.exe",
+      "fileName": "KairosPodcastDirector-Windows.exe"
     }
   },
   "changelog": [
-    "Initial release of Kairos Captions."
+    "Initial release of Kairos Podcast Director.",
+    "Active-speaker editing, audio sync and vertical reframing."
   ],
-  "releaseDate": "2026-12-07",
+  "releaseDate": "2026-12-08",
   "forceUpdate": false
 }

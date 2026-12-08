@@ -27,8 +27,15 @@ export default function KairosHero() {
         <h1><span className="brm-kreate" aria-label="Keep"><span className="brm-kreate-mark" aria-hidden="true"><img src="/img/blackroom/shop/kairos-mark-transparent.png" alt="" /></span><span aria-hidden="true">eep</span></span> <GradientText variant="conic" colors={heroColors}>breaking limits</GradientText></h1>
         <p>Pro creative tools built by our team to speed up your workflow — starting with Kairos Express for After Effects.</p>
         <div className="brm-hero-actions">
-          <a href="/kairos/product-express" className="brm-btn brm-btn-primary">
-            Explore Kairos Express <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+          <a href="#bundle" className="brm-btn brm-btn-primary" onClick={(event) => {
+            event.preventDefault()
+            event.stopPropagation()
+            document.getElementById('bundle')?.scrollIntoView({
+              behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+              block: 'start',
+            })
+          }}>
+            Explore Kairos <i className="fa-solid fa-arrow-right" aria-hidden="true" />
           </a>
           <a href="/contact" className="brm-btn brm-btn-ghost">Talk to us</a>
         </div>

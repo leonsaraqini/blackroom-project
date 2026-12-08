@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react'
+
 const values = [
   {
     icon: 'fa-bolt',
@@ -17,8 +19,44 @@ const values = [
 ]
 
 export default function KairosValues() {
+  const sectionRef = useRef(null)
+
+  useEffect(() => {
+    const gsap = window.gsap
+    const ScrollTrigger = window.ScrollTrigger
+    if (!gsap || !ScrollTrigger || !sectionRef.current) return undefined
+
+    gsap.registerPlugin(ScrollTrigger)
+    const media = gsap.matchMedia()
+    const context = gsap.context(() => {
+      media.add({
+        mobile: '(max-width: 768px)',
+        desktop: '(min-width: 769px)',
+        reduceMotion: '(prefers-reduced-motion: reduce)',
+      }, ({ conditions }) => {
+        if (conditions.reduceMotion) return
+        const section = sectionRef.current
+        const grid = section.querySelector('.brm-values-grid')
+        gsap.from(grid.querySelectorAll('.brm-value'), {
+          autoAlpha: 0,
+          y: 32,
+          scale: 0.78,
+          transformOrigin: 'center bottom',
+          stagger: 0.16,
+          duration: 0.72,
+          ease: 'back.out(1.7)',
+          scrollTrigger: { trigger: grid, start: 'top 84%', once: true },
+        })
+      })
+    }, sectionRef)
+    return () => {
+      media.revert()
+      context.revert()
+    }
+  }, [])
+
   return (
-    <section className="brm-values">
+    <section ref={sectionRef} className="brm-values">
       <div className="brm-container">
         <div className="brm-section-head">
           <h2>Built to make you faster</h2>

@@ -4,6 +4,25 @@ import { forwardMeta, type MetaBindings } from "./meta-proxy";
 
 type Bindings = Env & MetaBindings & {
 	ADMIN_WORKER: Fetcher;
+	FREEMIUS_CAPTIONS_PRODUCT_ID: string;
+	FREEMIUS_CAPTIONS_PLAN_ID: string;
+	FREEMIUS_CAPTIONS_PUBLIC_KEY: string;
+	FREEMIUS_AUTOFRAME_PRODUCT_ID: string;
+	FREEMIUS_AUTOFRAME_PLAN_ID: string;
+	FREEMIUS_AUTOFRAME_PUBLIC_KEY: string;
+	FREEMIUS_EXPRESS_PRODUCT_ID: string;
+	FREEMIUS_EXPRESS_PLAN_ID: string;
+	FREEMIUS_EXPRESS_PREMIUM_PLAN_ID: string;
+	FREEMIUS_EXPRESS_BUSINESS_PLAN_ID: string;
+	FREEMIUS_EXPRESS_PUBLIC_KEY: string;
+	FREEMIUS_EXPRESS_API_KEY: string;
+	FREEMIUS_EXPRESS_SECRET_KEY: string;
+	FREEMIUS_PODCAST_DIRECTOR_PRODUCT_ID: string;
+	FREEMIUS_PODCAST_DIRECTOR_PLAN_ID: string;
+	FREEMIUS_PODCAST_DIRECTOR_PUBLIC_KEY: string;
+	FREEMIUS_PODCAST_DIRECTOR_API_KEY: string;
+	FREEMIUS_PODCAST_DIRECTOR_SECRET_KEY: string;
+
 	FREEMIUS_PRODUCT_ID: string;
 	FREEMIUS_API_KEY: string;
 	FREEMIUS_SECRET_KEY: string;
@@ -58,29 +77,35 @@ app.get("/kairos-express/latest-version", (c) =>
 	),
 );
 
-app.get("/api/freemius/autoframe/sandbox", async (c) => {
- const required = ["FREEMIUS_AUTOFRAME_API_KEY", "FREEMIUS_AUTOFRAME_SECRET_KEY"] as const;
- if (required.some((key) => !c.env[key])) {
-  return c.json({ error: "Kairos AutoFrame sandbox credentials are not configured" }, 503);
+app.get("/api/freemius/podcast-director/config", (c) => {
+ const product_id = c.env.FREEMIUS_PODCAST_DIRECTOR_PRODUCT_ID;
+ const plan_id = c.env.FREEMIUS_PODCAST_DIRECTOR_PLAN_ID;
+ const public_key = c.env.FREEMIUS_PODCAST_DIRECTOR_PUBLIC_KEY;
+ if (!product_id || !plan_id || !public_key) return c.json({ error: "Kairos Podcast Director checkout configuration is missing" }, 503);
+ return c.json({ product_id, plan_id, public_key }, 200, { "Cache-Control": "no-store" });
+});
+
+app.get("/api/freemius/autoframe/config", (c) => {
+ const product_id = c.env.FREEMIUS_AUTOFRAME_PRODUCT_ID;
+ const plan_id = c.env.FREEMIUS_AUTOFRAME_PLAN_ID;
+ const public_key = c.env.FREEMIUS_AUTOFRAME_PUBLIC_KEY;
+ if (!product_id || !plan_id || !public_key) return c.json({ error: "Kairos AutoFrame checkout configuration is missing" }, 503);
+ return c.json({ product_id, plan_id, public_key }, 200, { "Cache-Control": "no-store" });
+});
+
+app.get("/api/freemius/express/config", (c) => {
+ const product_id = c.env.FREEMIUS_EXPRESS_PRODUCT_ID || c.env.FREEMIUS_PRODUCT_ID;
+ const public_key = c.env.FREEMIUS_EXPRESS_PUBLIC_KEY || c.env.FREEMIUS_PUBLIC_KEY;
+ const plans = { "53399": c.env.FREEMIUS_EXPRESS_PLAN_ID, "53400": c.env.FREEMIUS_EXPRESS_PREMIUM_PLAN_ID, "53401": c.env.FREEMIUS_EXPRESS_BUSINESS_PLAN_ID };
+ if (!product_id || !public_key || Object.values(plans).some((plan) => !plan)) return c.json({ error: "Kairos Express checkout configuration is missing" }, 503);
+ return c.json({ product_id, public_key, plans }, 200, { "Cache-Control": "no-store" });
+});
+
+app.get("/api/freemius/captions/config", (c) => {
+ if (!c.env.FREEMIUS_CAPTIONS_PRODUCT_ID || !c.env.FREEMIUS_CAPTIONS_PLAN_ID || !c.env.FREEMIUS_CAPTIONS_PUBLIC_KEY) {
+  return c.json({ error: "Kairos Captions checkout configuration is missing" }, 503);
  }
- try {
-  const freemius = new Freemius({
-   productId: "45763",
-   publicKey: "pk_734462f8b74999f6db9a198f68e1c",
-   apiKey: c.env.FREEMIUS_AUTOFRAME_API_KEY,
-   secretKey: c.env.FREEMIUS_AUTOFRAME_SECRET_KEY,
-  });
-  const sandbox = await freemius.checkout.getSandboxParams();
-  return c.json({
-   product_id: "45763",
-   plan_id: "80590",
-   public_key: "pk_734462f8b74999f6db9a198f68e1c",
-   sandbox,
-  }, 200, { "Cache-Control": "no-store" });
- } catch (error) {
-  console.error("AutoFrame sandbox failure:", error instanceof Error ? error.message : "Unknown failure");
-  return c.json({ error: "Unable to create Kairos AutoFrame sandbox options" }, 502);
- }
+ return c.json({ product_id: c.env.FREEMIUS_CAPTIONS_PRODUCT_ID, plan_id: c.env.FREEMIUS_CAPTIONS_PLAN_ID, public_key: c.env.FREEMIUS_CAPTIONS_PUBLIC_KEY }, 200, { "Cache-Control": "no-store" });
 });
 
 app.get("/api/freemius/captions/sandbox", async (c) => {
@@ -89,8 +114,8 @@ app.get("/api/freemius/captions/sandbox", async (c) => {
 	}
 	try {
 		const freemius = new Freemius({
-			productId: "44550",
-			publicKey: "pk_b5b7a4346efc334d807d427b17f59",
+			productId: c.env.FREEMIUS_CAPTIONS_PRODUCT_ID,
+			publicKey: c.env.FREEMIUS_CAPTIONS_PUBLIC_KEY,
 			apiKey: c.env.FREEMIUS_CAPTIONS_API_KEY,
 			secretKey: c.env.FREEMIUS_CAPTIONS_SECRET_KEY,
 		});
@@ -108,7 +133,7 @@ app.get("/api/freemius/sandbox", async (c) => {
 		"FREEMIUS_SECRET_KEY",
 		"FREEMIUS_PUBLIC_KEY",
 	] as const;
-	const missing = required.filter((key) => !c.env[key]);
+	const missing = required.filter((key) => !c.env[key] && !c.env[key.replace("FREEMIUS_", "FREEMIUS_EXPRESS_") as keyof Bindings]);
 
 	if (missing.length > 0) {
 		return c.json(
@@ -119,10 +144,10 @@ app.get("/api/freemius/sandbox", async (c) => {
 
 	try {
 		const freemius = new Freemius({
-			productId: c.env.FREEMIUS_PRODUCT_ID,
-			apiKey: c.env.FREEMIUS_API_KEY,
-			secretKey: c.env.FREEMIUS_SECRET_KEY,
-			publicKey: c.env.FREEMIUS_PUBLIC_KEY,
+			productId: (c.env.FREEMIUS_EXPRESS_PRODUCT_ID || c.env.FREEMIUS_PRODUCT_ID),
+			apiKey: (c.env.FREEMIUS_EXPRESS_API_KEY || c.env.FREEMIUS_API_KEY),
+			secretKey: (c.env.FREEMIUS_EXPRESS_SECRET_KEY || c.env.FREEMIUS_SECRET_KEY),
+			publicKey: (c.env.FREEMIUS_EXPRESS_PUBLIC_KEY || c.env.FREEMIUS_PUBLIC_KEY),
 		});
 		const sandboxParams = await freemius.checkout.getSandboxParams();
 

@@ -94,7 +94,7 @@ export default function KairosPage() {
   }, [])
 
   return (
-    <div className="mil-wrapper" id="top">
+    <div className="mil-wrapper kairos-overview" id="top">
       <main className="mil-content">
         <div id="swupMain" className="mil-main-transition">
           <div className="mil-dark-bg brm">

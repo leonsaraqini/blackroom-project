@@ -6,7 +6,7 @@ import useFreemiusCheckout from '../hooks/useFreemiusCheckout.js'
 import useProductExpressScrollAnimations from '../hooks/useProductExpressScrollAnimations.js'
 
 export default function ProductExpressAnimatedPage() {
-  useFreemiusCheckout()
+  useFreemiusCheckout({ configurationEndpoint: '/api/freemius/express/config' })
   useProductExpressScrollAnimations()
 
   useEffect(() => {

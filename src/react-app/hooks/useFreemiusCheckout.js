@@ -44,7 +44,7 @@ export default function useFreemiusCheckout({ sandboxMode = false, sandboxEndpoi
       try {
         const configuration = configurationEndpoint ? await getSandboxOptions(configurationEndpoint) : null
         const freemiusProductId = configuration?.product_id || trigger.dataset.freemiusProductId
-        const freemiusPlanId = configuration?.plan_id || trigger.dataset.freemiusPlanId
+        const freemiusPlanId = configuration?.plans?.[trigger.dataset.freemiusPlanId] || configuration?.plan_id || trigger.dataset.freemiusPlanId
         const freemiusPublicKey = configuration?.public_key || trigger.dataset.freemiusPublicKey
         if (!freemiusProductId || !freemiusPlanId || !freemiusPublicKey) {
           throw new Error('Invalid Freemius product or plan configuration.')

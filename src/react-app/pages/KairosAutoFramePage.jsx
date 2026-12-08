@@ -6,7 +6,7 @@ import ProductHeroGlassBadge from '../components/ProductHeroGlassBadge.jsx'
 import useProductExpressScrollAnimations from '../hooks/useProductExpressScrollAnimations.js'
 
 export default function KairosAutoFramePage() {
-  useFreemiusCheckout({ sandboxMode: true, configurationEndpoint: '/api/freemius/autoframe/sandbox' })
+  useFreemiusCheckout({ configurationEndpoint: '/api/freemius/autoframe/config' })
   useProductExpressScrollAnimations()
 
   useEffect(() => {

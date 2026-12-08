@@ -179,7 +179,7 @@ html.brm-product-express-page::-webkit-scrollbar-thumb { background:var(--acc); 
 .brm-values { padding:120px 0; }
 .brm-values-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
 .brm-value { padding:42px 34px; border-radius:18px; background:rgba(255,255,255,.03);
-    transition:.4s cubic-bezier(0,0,.36,1); }
+    transition:background-color .4s cubic-bezier(0,0,.36,1), box-shadow .4s cubic-bezier(0,0,.36,1); }
 .brm-value-ic { width:56px; height:56px; border-radius:14px; display:flex; align-items:center; justify-content:center;
    color:var(--acc); font-size:22px; margin:0 auto 24px; }
 .brm-value h3 { font-size:21px; color:#fff; font-weight:600; margin:0 0 12px; }
@@ -499,3 +499,5 @@ html.brm-product-express-page :is(.brm-price-card,.brm-hl-card,.brm-faq-item) {
   margin-bottom:-.18em;
   overflow:visible;
 }
+
+.kairos-overview .brm-footer-note .fa-shield-halved { color:#ff9800; }

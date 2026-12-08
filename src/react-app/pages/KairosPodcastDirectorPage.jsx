@@ -1,10 +1,12 @@
 import { useEffect } from 'react'
 import source from '../legacy-pages/product-podcast-director.html?raw'
+import useFreemiusCheckout from '../hooks/useFreemiusCheckout.js'
 import ProjectPage from '../components/ProjectPage.jsx'
 import ProductHeroGlassBadge from '../components/ProductHeroGlassBadge.jsx'
 import useProductExpressScrollAnimations from '../hooks/useProductExpressScrollAnimations.js'
 
 export default function KairosPodcastDirectorPage() {
+  useFreemiusCheckout({ configurationEndpoint: '/api/freemius/podcast-director/config' })
   useProductExpressScrollAnimations()
 
   useEffect(() => {
