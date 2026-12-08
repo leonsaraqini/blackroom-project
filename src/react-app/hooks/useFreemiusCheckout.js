@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { pushFreemiusConversion } from '../lib/freemiusTracking.js'
 
 const CHECKOUT_SCRIPT_ID = 'freemius-checkout-script'
 const CHECKOUT_SCRIPT_SRC = 'https://checkout.freemius.com/js/v1/'
@@ -66,10 +67,18 @@ export default function useFreemiusCheckout({ sandboxMode = false, sandboxEndpoi
 
         const isFreeTrial = trigger.dataset.freemiusTrial === 'free'
 
+        let tracked = false
+        const track = (response) => {
+          if (tracked || sandboxMode) return
+          tracked = pushFreemiusConversion(response, trigger, freemiusProductId, freemiusPlanId)
+        }
+
         const checkoutOptions = {
           name: trigger.dataset.freemiusName || 'Blackroom Plugin',
           licenses,
+          purchaseCompleted: track,
           success: (response) => {
+            track(response)
             const trialEndsAt = response?.trial?.trial_ends_at || null
             try {
               sessionStorage.setItem(CHECKOUT_RESULT_KEY, JSON.stringify({
