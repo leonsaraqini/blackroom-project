@@ -84,7 +84,7 @@ html.brm-product-express-page::-webkit-scrollbar-thumb { background:var(--acc); 
     color:#fff; line-height:1; }
 
 /* ---------- cookie consent (centered modal) ---------- */
-.brm-cookie-overlay { position:fixed; inset:0; z-index:120; display:flex; align-items:center; justify-content:center;
+.brm-cookie-overlay { position:fixed; inset:0; z-index:2147483647; display:flex; align-items:center; justify-content:center;
     padding:20px; background:rgba(0,0,0,.68); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
     opacity:0; pointer-events:none; transition:opacity .45s; }
 .brm-cookie-overlay.brm-show { opacity:1; pointer-events:auto; }
@@ -114,7 +114,7 @@ html.brm-product-express-page::-webkit-scrollbar-thumb { background:var(--acc); 
 .brm-switch input:checked + .brm-track { background:linear-gradient(135deg,#ff6a1a,#ff3d00); border-color:transparent; }
 .brm-switch input:checked + .brm-track:before { transform:translateX(20px); }
 .brm-cookie-actions { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
-.brm-cookie-actions .brm-btn { padding:13px 26px; font-size:13.5px; }
+.brm-cookie-actions .brm-btn { flex:1 0 auto; justify-content:center; padding:13px 14px; font-size:13.5px; }
 .brm-cookie-actions .brm-btn-primary:hover { color:#0a0a0a; border-color:transparent; box-shadow:none; }
 @media (max-width:560px) {
     .brm-cookie-modal { padding:30px 24px; }

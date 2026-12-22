@@ -1,3 +1,4 @@
+import KairosCookieConsent from './components/kairos/KairosCookieConsent.jsx'
 import usePageTransitions from './hooks/usePageTransitions.js'
 import './page-transitions.css'
 import ContactPage from './pages/ContactPage.jsx'
@@ -59,6 +60,7 @@ export default function App() {
   return (
     <>
       <Page key={location.key} />
+      <KairosCookieConsent />
       <div ref={curtain} className="page-transition-curtain" aria-hidden="true" />
     </>
   )

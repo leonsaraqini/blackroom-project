@@ -1,5 +1,4 @@
 import { useEffect } from 'react'
-import KairosCookieConsent from '../components/kairos/KairosCookieConsent.jsx'
 import KairosFooter from '../components/kairos/KairosFooter.jsx'
 import KairosHero from '../components/kairos/KairosHero.jsx'
 import KairosShowcase from '../components/kairos/KairosShowcase.jsx'
@@ -107,7 +106,6 @@ export default function KairosPage() {
           <KairosFooter />
         </div>
       </main>
-      <KairosCookieConsent />
     </div>
   )
 }

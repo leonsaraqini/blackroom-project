@@ -34,6 +34,7 @@ export default function KairosCookieConsent() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="brmCookieTitle"
+      inert={!visible}
       aria-hidden={!visible}
     >
       <div className="brm-cookie-modal">
@@ -46,6 +47,7 @@ export default function KairosCookieConsent() {
         <div className="brm-cookie-actions">
           <button type="button" className="brm-btn brm-btn-primary" onClick={() => save({ analytics: false, marketing: false })}>Only Essential</button>
           <button type="button" className="brm-btn brm-btn-primary" onClick={() => save({ analytics, marketing })}>Save my Choices</button>
+          <button type="button" className="brm-btn brm-btn-primary" onClick={() => save({ analytics: true, marketing: true })}>Accept all</button>
         </div>
       </div>
     </div>
