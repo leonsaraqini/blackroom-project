@@ -35,6 +35,9 @@ function setupForms() {
     try {
       if (!emailjs) throw new Error('EmailJS failed to load')
       await emailjs.send('service_dbj7rap', template, payload)
+      window.brmUser = { em: email.toLowerCase() }
+      window.dataLayer ||= []
+      window.dataLayer.push({ event: 'generate_lead' })
       if (response) response.textContent = isContact
         ? '✅ Your message has been sent. We’ll get back to you soon.'
         : '✅ Email sent! We will contact you as soon as possible.'

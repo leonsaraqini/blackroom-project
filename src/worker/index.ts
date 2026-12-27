@@ -3,6 +3,7 @@ import { Freemius } from "@freemius/sdk";
 import { forwardMeta, type MetaBindings } from "./meta-proxy";
 
 type Bindings = Env & MetaBindings & {
+	ASSETS: Fetcher;
 	ADMIN_WORKER: Fetcher;
 	FREEMIUS_CAPTIONS_PRODUCT_ID: string;
 	FREEMIUS_CAPTIONS_PLAN_ID: string;
@@ -34,6 +35,16 @@ type Bindings = Env & MetaBindings & {
 };
 
 const app = new Hono<{ Bindings: Bindings }>();
+
+app.use("*", async (c, next) => {
+	const url = new URL(c.req.url);
+	if (url.hostname === "blackroomprod.com") {
+		url.protocol = "https:";
+		url.hostname = "www.blackroomprod.com";
+		return Response.redirect(url.toString(), 301);
+	}
+	await next();
+});
 
 app.all("/meta", (c) => forwardMeta(c.req.raw, c.env));
 app.all("/meta/*", (c) => forwardMeta(c.req.raw, c.env));
@@ -173,6 +184,11 @@ app.all("/admin/*", forwardAdmin);
 
 app.get("/api/", (c) => c.json({ name: "Cloudflare" }));
 
-app.notFound((c) => c.json({ error: "Not found" }, 404));
+app.notFound((c) => {
+	if (c.req.path.startsWith("/api/") || c.req.path.startsWith("/kairos-express/")) {
+		return c.json({ error: "Not found" }, 404);
+	}
+	return c.env.ASSETS.fetch(c.req.raw);
+});
 
 export default app;

@@ -501,3 +501,23 @@ html.brm-product-express-page :is(.brm-price-card,.brm-hl-card,.brm-faq-item) {
 }
 
 .kairos-overview .brm-footer-note .fa-shield-halved { color:#ff9800; }
+
+/* Compact cookie banner */
+.brm-cookie-overlay.brm-show { inset: auto 0 0 0 !important; align-items: flex-end !important; padding: 12px !important; background: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; pointer-events: none !important; }
+.brm-cookie-overlay.brm-show .brm-cookie-modal { pointer-events: auto !important; max-width: 880px !important; padding: 18px 22px !important; border-radius: 16px !important; border: 1px solid rgba(255,255,255,.12) !important; box-shadow: 0 12px 40px rgba(0,0,0,.55) !important; }
+.brm-cookie-overlay.brm-show .brm-cookie-modal h3 { font-size: 16px !important; margin: 0 0 4px !important; }
+.brm-cookie-overlay.brm-show .brm-cookie-modal > p { font-size: 13px !important; line-height: 1.45 !important; margin: 0 0 10px !important; }
+.brm-cookie-overlay.brm-show .brm-cookie-cats { flex-direction: row !important; gap: 24px !important; border-top: 0 !important; margin: 0 0 12px !important; }
+.brm-cookie-overlay.brm-show .brm-cookie-cat { flex: 1 1 0 !important; align-items: center !important; gap: 12px !important; padding: 0 !important; border-bottom: 0 !important; }
+.brm-cookie-overlay.brm-show .brm-cookie-cat-text h4 { font-size: 13px !important; }
+.brm-cookie-overlay.brm-show .brm-cookie-cat-text p { font-size: 12px !important; line-height: 1.4 !important; }
+.brm-cookie-overlay.brm-show .brm-cookie-actions { gap: 8px !important; }
+.brm-cookie-overlay.brm-show .brm-cookie-actions .brm-btn { padding: 10px 12px !important; font-size: 13px !important; }
+@media (max-width: 560px) {
+.brm-cookie-overlay.brm-show { padding: 8px !important; }
+.brm-cookie-overlay.brm-show .brm-cookie-modal { padding: 14px !important; }
+.brm-cookie-overlay.brm-show .brm-cookie-cats { gap: 14px !important; }
+.brm-cookie-overlay.brm-show .brm-cookie-cat-text p { display: none !important; }
+.brm-cookie-overlay.brm-show .brm-cookie-actions { flex-direction: row !important; flex-wrap: nowrap !important; gap: 6px !important; }
+.brm-cookie-overlay.brm-show .brm-cookie-actions .brm-btn { flex: 1 1 auto !important; min-width: 0 !important; padding: 10px 6px !important; font-size: 11px !important; white-space: nowrap !important; }
+}

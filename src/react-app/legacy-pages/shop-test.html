@@ -750,6 +750,8 @@
 
       try {
         await sendEmail(SUBSCRIBE_TEMPLATE_ID, { email, reply_to: email, source_url: location.href });
+        window.brmUser = { em: email.toLowerCase() };
+        (window.dataLayer = window.dataLayer || []).push({ event: "generate_lead" });
         resp && (resp.textContent = "✅ Email sent! We will contact you as soon as possible.");
         form.reset();
       } catch (err) {
@@ -784,6 +786,8 @@
 
       try {
         await sendEmail(CONTACT_TEMPLATE_ID, payload);
+        window.brmUser = { em: email.toLowerCase() };
+        (window.dataLayer = window.dataLayer || []).push({ event: "generate_lead" });
         resp && (resp.innerHTML = "✅ Your message has been sent. We’ll get back to you soon.");
         form.reset();
       } catch (err) {
