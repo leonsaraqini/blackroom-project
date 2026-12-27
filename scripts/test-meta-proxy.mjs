@@ -67,8 +67,11 @@ function runtime(secret = "test-secret") {
       compatibilityDate:config.compatibility_date, compatibilityFlags:config.compatibility_flags,
       bindings: secret ? {META_PROXY_SECRET:secret} : {},
       serviceBindings:{MOCK:"mock",ADMIN_WORKER:"admin"},
-      assets:{directory:config.assets.directory,
-        routerConfig:{has_user_worker:true,static_routing:{user_worker:config.assets.run_worker_first}},
+      assets:{directory:config.assets.directory,binding:config.assets.binding,
+        routerConfig:{has_user_worker:true,
+          ...(Array.isArray(config.assets.run_worker_first)
+            ? {static_routing:{user_worker:config.assets.run_worker_first}}
+            : {invoke_user_worker_ahead_of_assets:config.assets.run_worker_first})},
         assetConfig:{not_found_handling:config.assets.not_found_handling}}},
     {name:"mock", modules:true, script:mock,compatibilityDate:config.compatibility_date},
     {name:"admin", modules:true, script:`export default {fetch(r){return Response.json({adminPath:new URL(r.url).pathname})}}`,compatibilityDate:config.compatibility_date},
@@ -132,17 +135,36 @@ await test("/meta proxy in the Workers runtime with real asset routing", async (
     }
   });
 
-  await t.test("other site paths, API and admin keep their behavior", async () => {
+  await t.test("only the Meta app stays on the apex; public paths redirect to www", async () => {
+    for (const path of ["/meta", "/meta/", "/meta/api/jobs?a=1&a=2&encoded=%2F"]) {
+      const response = await request(path, {redirect:"manual"});
+      assert.equal(response.status, 200, path);
+      assert.equal(response.headers.get("Location"), null);
+      const data = await response.json();
+      assert.equal(data.url, "https://veo-workflow-production.up.railway.app" + (path.slice(5) || "/"));
+      const wrongHost = await mf.dispatchFetch(`https://www.blackroomprod.com${path}`, {redirect:"manual"});
+      assert.equal(wrongHost.status, 421, path);
+      assert.equal(await wrongHost.text(), "Unsupported app host");
+    }
+    for (const path of ["/", "/portfolio?from=a%2Fb", "/metaphor", "/meta-other", "/META", "/logout", "/remote-browser/", "/api/"]) {
+      const response = await request(path, {redirect:"manual"});
+      assert.equal(response.status, 301, path);
+      assert.equal(response.headers.get("Location"), `https://www.blackroomprod.com${path}`);
+    }
+  });
+
+  await t.test("other site paths, API and admin keep their behavior on www", async () => {
+    const wwwRequest = (path, init) => mf.dispatchFetch(`https://www.blackroomprod.com${path}`, init);
     for (const path of ["/", "/portfolio", "/metaphor", "/meta-other", "/META", "/logout", "/remote-browser/"]) {
-      const response = await request(path, {headers:{"Sec-Fetch-Mode":"navigate"}});
+      const response = await wwwRequest(path, {headers:{"Sec-Fetch-Mode":"navigate"}});
       assert.equal(response.status, 200, path);
       assert.match(await response.text(), /<html/i);
     }
-    assert.deepEqual(await (await request("/api/")).json(), {name:"Cloudflare"});
-    assert.equal((await (await request("/kairos-express/latest-version")).json()).product, "kairos-express");
-    assert.deepEqual(await (await request("/admin/tools")).json(), {adminPath:"/tools"});
-    assert.equal((await request("/api/unknown")).status, 404);
-    assert.equal((await request("/api/jobs", {headers:{"Sec-Fetch-Mode":"navigate"}})).status, 404);
+    assert.deepEqual(await (await wwwRequest("/api/")).json(), {name:"Cloudflare"});
+    assert.equal((await (await wwwRequest("/kairos-express/latest-version")).json()).product, "kairos-express");
+    assert.deepEqual(await (await wwwRequest("/admin/tools")).json(), {adminPath:"/tools"});
+    assert.equal((await wwwRequest("/api/unknown")).status, 404);
+    assert.equal((await wwwRequest("/api/jobs", {headers:{"Sec-Fetch-Mode":"navigate"}})).status, 404);
   });
 
   await t.test("manual redirects stay under /meta without changing external auth URLs", async () => {
@@ -222,5 +244,8 @@ await test("missing shared secret fails closed without affecting the site", asyn
     assert.equal(response.status, 503);
     assert.equal(await response.text(), "Meta proxy is not configured");
   }
-  assert.equal((await mf.dispatchFetch("https://blackroomprod.com/")).status, 200);
+  const apex = await mf.dispatchFetch("https://blackroomprod.com/", {redirect:"manual"});
+  assert.equal(apex.status, 301);
+  assert.equal(apex.headers.get("Location"), "https://www.blackroomprod.com/");
+  assert.equal((await mf.dispatchFetch("https://www.blackroomprod.com/")).status, 200);
 });

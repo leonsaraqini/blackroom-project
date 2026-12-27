@@ -1,6 +1,6 @@
 import { Hono, type Context } from "hono";
 import { Freemius } from "@freemius/sdk";
-import { forwardMeta, type MetaBindings } from "./meta-proxy";
+import { forwardMeta, isMetaPath, type MetaBindings } from "./meta-proxy";
 
 type Bindings = Env & MetaBindings & {
 	ASSETS: Fetcher;
@@ -38,7 +38,8 @@ const app = new Hono<{ Bindings: Bindings }>();
 
 app.use("*", async (c, next) => {
 	const url = new URL(c.req.url);
-	if (url.hostname === "blackroomprod.com") {
+	// /meta is intentionally hosted on the apex for its origin and session checks.
+	if (url.hostname === "blackroomprod.com" && !isMetaPath(url.pathname)) {
 		url.protocol = "https:";
 		url.hostname = "www.blackroomprod.com";
 		return Response.redirect(url.toString(), 301);
