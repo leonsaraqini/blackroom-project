@@ -8,7 +8,7 @@ export function moderniseLinks(markup) {
 }
 
 export function parseLegacyDocument(source) {
-  return new DOMParser().parseFromString(source, 'text/html')
+  return new DOMParser().parseFromString(source.replaceAll('{{currentYear}}', String(new Date().getFullYear())), 'text/html')
 }
 
 function moderniseHref(href) {
