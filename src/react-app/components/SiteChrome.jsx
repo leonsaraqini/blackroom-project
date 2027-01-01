@@ -29,12 +29,6 @@ function Preloader() {
           <p className="mil-h3 mil-muted">Tomorrow,</p>
           <p className="mil-h3 mil-muted mil-thin">Together</p>
         </div>
-        <div className="mil-pos-abs mil-animation-2">
-          <div className="mil-reveal-frame">
-            <p className="mil-reveal-box" />
-            <p className="mil-h3 mil-muted mil-thin">Blackroom Production</p>
-          </div>
-        </div>
       </div>
     </div>
   )

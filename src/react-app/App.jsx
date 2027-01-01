@@ -60,7 +60,7 @@ export default function App() {
   return (
     <>
       <Page key={location.key} />
-      <KairosCookieConsent />
+      <KairosCookieConsent pageKey={location.key} />
       <div ref={curtain} className="page-transition-curtain" aria-hidden="true" />
     </>
   )

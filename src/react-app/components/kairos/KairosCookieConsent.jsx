@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 
 const STORAGE_KEY = 'kairosCookieConsent'
 
-export default function KairosCookieConsent() {
+export default function KairosCookieConsent({ pageKey }) {
   const [visible, setVisible] = useState(false)
   const [analytics, setAnalytics] = useState(true)
   const [marketing, setMarketing] = useState(false)
@@ -14,9 +14,15 @@ export default function KairosCookieConsent() {
       // If storage is unavailable, the visitor can still make a choice for this view.
     }
 
-    const timeout = window.setTimeout(() => setVisible(true), 800)
+    const show = () => setVisible(true)
+    if (document.querySelector('.mil-preloader:not(.mil-hidden)')) {
+      window.addEventListener('blackroom:loaded', show, { once: true })
+      return () => window.removeEventListener('blackroom:loaded', show)
+    }
+
+    const timeout = window.setTimeout(show, 800)
     return () => window.clearTimeout(timeout)
-  }, [])
+  }, [pageKey])
 
   const save = (preferences) => {
     try {
